@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MKP Secretome Program</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="A worked example of sourcing, scoping and running a fully externalized research program: allogeneic MKP secretome for diabetic foot ulcers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<style>
+/* Layout: one editorial column (max 1080px) of five numbered program sections; charts sit in their own scroll wells. */
+:root {
+  --bg: #FAF9F6;          /* warm white page */
+  --surface: #FFFFFF;
+  --sunk: #F2F1EC;
+  --ink: #15203A;         /* navy-black text */
+  --slate: #4D5A6D;
+  --muted: #6F7887;
+  --line: #E2E0D9;
+  --navy: #1F3A5F;        /* execution, human judgment */
+  --navy-soft: #8DA3C0;
+  --claude: #2E6F73;      /* Claude-compressed work */
+  --claude-soft: #D7E7E6;
+  --qual: #9AA3B0;        /* contracting / non-productive */
+  --alert: #A3322A;       /* critical path, kill criteria */
+  --alert-soft: #F5E3E0;
+  --amber: #8A5A0B;
+  --amber-soft: #F4EAD6;
+  --shadow: 0 1px 2px rgba(21,32,58,.06), 0 8px 24px rgba(21,32,58,.06);
+  --f-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F141B; --surface: #161D27; --sunk: #121821; --ink: #E7EAEF; --slate: #AAB3C0; --muted: #8790A0;
+    --line: #27303E; --navy: #8FB1DD; --navy-soft: #4A6283; --claude: #6CC0BC; --claude-soft: #183433;
+    --qual: #5B6575; --alert: #E8796E; --alert-soft: #3A1D1B; --amber: #E0B05A; --amber-soft: #33291A;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.3);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F141B; --surface: #161D27; --sunk: #121821; --ink: #E7EAEF; --slate: #AAB3C0; --muted: #8790A0;
+  --line: #27303E; --navy: #8FB1DD; --navy-soft: #4A6283; --claude: #6CC0BC; --claude-soft: #183433;
+  --qual: #5B6575; --alert: #E8796E; --alert-soft: #3A1D1B; --amber: #E0B05A; --amber-soft: #33291A;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.3);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 16px/1.6 var(--f-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1080px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 600; text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+p { margin: 0; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; border-radius: 4px; }
+.mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+.eyebrow { font: 500 12px/1.2 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.lede { color: var(--slate); max-width: 65ch; }
+
+/* ---------- Header ---------- */
+header.top { padding-block: 56px 40px; border-bottom: 1px solid var(--line); display: grid; gap: 20px; }
+header.top h1 { font-size: clamp(30px, 4.6vw, 50px); line-height: 1.08; max-width: 22ch; }
+header.top h1 .sub { display: block; color: var(--slate); font-weight: 500; font-size: .62em; margin-top: 10px; letter-spacing: 0; }
+.byline { color: var(--slate); font-size: 15px; }
+.byline b { color: var(--ink); font-weight: 600; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 4px; padding: 0; list-style: none; }
+.facts li { display: grid; gap: 2px; }
+.facts .n { font: 500 22px/1 var(--f-mono); color: var(--navy); }
+.facts .l { font-size: 13px; color: var(--muted); }
+.purpose { max-width: 68ch; color: var(--slate); }
+
+.origin { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; max-width: 760px; }
+.origin > button {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 14px 18px; background: none; border: 0; cursor: pointer; text-align: left;
+}
+.origin .ot { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.origin .ot strong { font-family: var(--f-display); font-size: 19px; font-weight: 600; }
+.chev { width: 18px; height: 18px; flex: none; transition: transform .25s ease; color: var(--muted); }
+.origin[data-open="true"] .chev { transform: rotate(180deg); }
+.origin .body { padding: 0 18px 18px; display: grid; gap: 14px; }
+.origin .body p { max-width: 64ch; }
+.pivot { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 14px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font: 500 12.5px/1.3 var(--f-body); border: 1px solid var(--line); background: var(--sunk); }
+.pill.strike { text-decoration: line-through; color: var(--muted); }
+.pill.go { background: var(--claude-soft); border-color: transparent; color: var(--claude); }
+
+/* ---------- Sections ---------- */
+section.block { padding-block: 64px 8px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+section.block > *, header.top > * { min-width: 0; }
+.sec-head { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; align-items: baseline; }
+.sec-num { font: 500 14px/1 var(--f-mono); color: var(--navy); border: 1px solid var(--navy-soft); border-radius: 999px; padding: 6px 9px; }
+.sec-head h2 { font-size: clamp(24px, 3vw, 32px); line-height: 1.15; }
+.sec-head .lede { grid-column: 2; }
+@media (max-width: 560px) { .sec-head { grid-template-columns: 1fr; } .sec-head .lede { grid-column: 1; } .sec-num { justify-self: start; } }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+
+/* ---------- Toggle ---------- */
+.controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+.seg { display: inline-flex; background: var(--sunk); border: 1px solid var(--line); border-radius: 999px; padding: 3px; position: relative; }
+.seg button { border: 0; background: none; padding: 8px 16px; border-radius: 999px; cursor: pointer; font-size: 14px; font-weight: 500; color: var(--slate); position: relative; z-index: 1; transition: color .2s; }
+.seg button[aria-checked="true"] { color: var(--bg); }
+.seg .thumb { position: absolute; top: 3px; bottom: 3px; border-radius: 999px; background: var(--navy); transition: left .3s cubic-bezier(.4,0,.2,1), width .3s cubic-bezier(.4,0,.2,1); }
+.kpis { display: flex; flex-wrap: wrap; gap: 6px 26px; }
+.kpi { display: grid; gap: 1px; }
+.kpi .v { font: 500 20px/1.1 var(--f-mono); }
+.kpi .k { font-size: 12px; color: var(--muted); }
+.kpi.save .v { color: var(--claude); }
+
+/* ---------- Gantt ---------- */
+.gscroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.gantt { --lab: 196px; min-width: 760px; padding: 8px 20px 20px; position: relative; }
+.axis, .grow, .gstage { display: grid; grid-template-columns: var(--lab) 1fr; align-items: center; }
+.axis { height: 34px; position: sticky; top: 0; }
+.axis .ticks { position: relative; height: 100%; border-bottom: 1px solid var(--line); }
+.tick { position: absolute; bottom: 6px; transform: translateX(-50%); font: 400 11px/1 var(--f-mono); color: var(--muted); }
+.gbody { position: relative; }
+.overlay { position: absolute; top: 0; bottom: 0; left: var(--lab); right: 0; pointer-events: none; }
+.band { position: absolute; top: 0; bottom: 0; transition: left .6s cubic-bezier(.4,0,.2,1), width .6s cubic-bezier(.4,0,.2,1); border-left: 1px dashed var(--line); border-right: 1px dashed var(--line); }
+.band.s1, .band.s3 { background: color-mix(in srgb, var(--navy) 4%, transparent); }
+.band.s2 { background: color-mix(in srgb, var(--navy) 7%, transparent); }
+.gridline { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); opacity: .55; }
+.endline { position: absolute; top: -8px; bottom: 0; width: 0; border-left: 2px solid var(--ink); transition: left .6s cubic-bezier(.4,0,.2,1); }
+.endline span { position: absolute; top: -6px; right: 6px; white-space: nowrap; font: 500 11px/1 var(--f-mono); color: var(--ink); background: var(--surface); padding: 2px 4px; }
+.gstage { height: 34px; margin-top: 6px; }
+.gstage .sl { font: 600 12px/1.2 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--navy); }
+.gstage .sd { font: 400 11.5px/1.2 var(--f-mono); color: var(--muted); }
+.grow { height: 38px; }
+.grow .vl { border: 0; background: none; text-align: left; padding: 6px 10px 6px 0; cursor: pointer; font-size: 14px; font-weight: 500; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+.grow .vl:hover { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
+.grow .track { position: relative; height: 100%; cursor: pointer; }
+.grow .track:hover .seg-exec { filter: brightness(1.12); }
+.sg { position: absolute; top: 9px; height: 20px; border-radius: 4px; transition: left .6s cubic-bezier(.4,0,.2,1), width .6s cubic-bezier(.4,0,.2,1), opacity .3s; }
+.seg-qual { background: repeating-linear-gradient(135deg, var(--qual) 0 4px, transparent 4px 8px); border: 1px solid var(--qual); }
+.seg-standby { border: 1.5px dashed var(--navy-soft); background: transparent; }
+.seg-transfer { background: var(--claude); opacity: .85; }
+.seg-exec { background: var(--navy); }
+.seg-supply { background: var(--navy-soft); }
+.sg.crit { box-shadow: 0 0 0 2px var(--alert); }
+.ms { position: absolute; top: 12px; width: 13px; height: 13px; background: var(--amber); transform: translateX(-50%) rotate(45deg); border: 2px solid var(--surface); transition: left .6s cubic-bezier(.4,0,.2,1); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 0 20px 18px; font-size: 13px; color: var(--slate); }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.sw { width: 22px; height: 12px; border-radius: 3px; display: inline-block; position: static; }
+.sw.ms-sw { width: 10px; height: 10px; background: var(--amber); transform: rotate(45deg); border-radius: 1px; margin: 0 6px; }
+.callout { margin: 0 20px 20px; padding: 14px 16px; border-radius: 8px; background: var(--sunk); font-size: 14.5px; color: var(--slate); display: grid; gap: 6px; }
+.callout strong { color: var(--ink); }
+.hint { font-size: 13px; color: var(--muted); padding: 0 20px 6px; }
+
+/* ---------- Drawer ---------- */
+.scrim { position: fixed; inset: 0; background: rgba(10,15,25,.32); opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 40; }
+.scrim.on { opacity: 1; pointer-events: auto; }
+.drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; width: min(440px, 100vw); z-index: 50;
+  background: var(--surface); border-left: 1px solid var(--line); box-shadow: var(--shadow);
+  transform: translateX(102%); transition: transform .3s cubic-bezier(.4,0,.2,1);
+  display: flex; flex-direction: column;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); padding-right: env(safe-area-inset-right, 0px);
+}
+.drawer.on { transform: none; }
+.drawer .dh { padding: 22px 22px 16px; border-bottom: 1px solid var(--line); display: grid; gap: 8px; }
+.drawer .dh-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.drawer h3 { font-size: 26px; line-height: 1.15; }
+.xbtn { border: 1px solid var(--line); background: var(--sunk); border-radius: 999px; width: 34px; height: 34px; cursor: pointer; display: grid; place-items: center; }
+.drawer .db { padding: 18px 22px 28px; overflow-y: auto; display: grid; gap: 22px; align-content: start; }
+.drawer h4 { margin: 0 0 8px; font: 500 12px/1.2 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.drawer ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.drawer .role { color: var(--slate); }
+.deps { display: grid; gap: 10px; }
+.dep { display: grid; grid-template-columns: 74px 1fr; gap: 10px; font-size: 14.5px; }
+.dep b { font: 500 11.5px/1.6 var(--f-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--navy); }
+.timing { display: grid; gap: 6px; font-size: 14px; }
+.timing div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dotted var(--line); padding-bottom: 5px; }
+.note { font-size: 14px; padding: 12px 14px; background: var(--sunk); border-radius: 8px; color: var(--slate); }
+@media (max-width: 600px) {
+  .drawer { top: auto; left: 0; width: 100%; max-height: 82vh; border-left: 0; border-top: 1px solid var(--line); border-radius: 16px 16px 0 0; transform: translateY(102%); padding-left: env(safe-area-inset-left, 0px); }
+}
+
+/* ---------- Slip simulator ---------- */
+.sim { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+.sim-main { border-right: 1px solid var(--line); min-width: 0; }
+.sim-ctl { padding: 20px; display: grid; gap: 12px; border-bottom: 1px solid var(--line); }
+.sim-ctl label { font-weight: 500; }
+.sl-row { display: flex; align-items: center; gap: 16px; }
+.sl-row output { font: 500 22px/1 var(--f-mono); min-width: 5.5ch; text-align: right; color: var(--ink); }
+input[type="range"] { flex: 1; min-width: 0; accent-color: var(--alert); height: 28px; }
+.scale { display: flex; justify-content: space-between; font: 400 11px/1 var(--f-mono); color: var(--muted); }
+.sim .gantt { --lab: 168px; min-width: 560px; }
+.ghost { position: absolute; top: 6px; height: 26px; border-radius: 5px; border: 1.5px dashed var(--muted); opacity: .8; z-index: 2; pointer-events: none; }
+.sim-side { padding: 20px; display: grid; gap: 14px; align-content: start; }
+.impact { display: grid; gap: 10px; }
+.irow { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); align-items: baseline; }
+.irow .ik { font-size: 14px; color: var(--slate); }
+.irow .iv { font: 500 16px/1.2 var(--f-mono); text-align: right; }
+.irow .id { grid-column: 1 / -1; font: 400 12px/1.3 var(--f-mono); color: var(--muted); }
+.irow.hot .iv, .irow.hot .id { color: var(--alert); }
+.status { padding: 12px 14px; border-radius: 8px; font-size: 14px; line-height: 1.5; transition: background .2s, color .2s; }
+.status.ok { background: var(--claude-soft); color: var(--claude); }
+.status.warn { background: var(--amber-soft); color: var(--amber); }
+.status.bad { background: var(--alert-soft); color: var(--alert); }
+@media (max-width: 820px) { .sim { grid-template-columns: 1fr; } .sim-main { border-right: 0; border-bottom: 1px solid var(--line); } }
+
+/* ---------- Workflow ---------- */
+.wf { display: grid; grid-template-columns: 240px minmax(0,1fr); }
+.steps { list-style: none; margin: 0; padding: 12px; border-right: 1px solid var(--line); display: grid; gap: 2px; align-content: start; }
+.steps button { width: 100%; display: grid; grid-template-columns: 28px 1fr; gap: 8px; align-items: center; text-align: left; border: 0; background: none; padding: 9px 10px; border-radius: 8px; cursor: pointer; font-size: 14.5px; color: var(--slate); }
+.steps button .sn { font: 500 12px/1 var(--f-mono); width: 26px; height: 26px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 999px; }
+.steps button:hover { background: var(--sunk); color: var(--ink); }
+.steps button[aria-selected="true"] { background: var(--sunk); color: var(--ink); font-weight: 600; }
+.steps button[aria-selected="true"] .sn { background: var(--navy); border-color: var(--navy); color: var(--bg); }
+.stepview { padding: 24px; display: grid; gap: 18px; align-content: start; min-width: 0; }
+.stepview h3 { font-size: 24px; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.side { padding: 18px; border-radius: 10px; display: grid; gap: 8px; align-content: start; }
+.side.me { background: color-mix(in srgb, var(--navy) 8%, var(--surface)); border: 1px solid color-mix(in srgb, var(--navy) 22%, transparent); }
+.side.cl { background: var(--claude-soft); border: 1px solid color-mix(in srgb, var(--claude) 25%, transparent); }
+.side .who { font: 600 12px/1.2 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; }
+.side.me .who { color: var(--navy); }
+.side.cl .who { color: var(--claude); }
+.side p { font-size: 15.5px; }
+.stepnav { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 8px 16px; cursor: pointer; font-size: 14px; font-weight: 500; }
+.btn:hover:not(:disabled) { border-color: var(--navy-soft); }
+.btn:disabled { opacity: .4; cursor: default; }
+.progress { flex: 1; height: 3px; background: var(--line); border-radius: 3px; overflow: hidden; max-width: 260px; }
+.progress i { display: block; height: 100%; background: var(--navy); transition: width .3s; }
+@media (max-width: 760px) {
+  .wf { grid-template-columns: 1fr; }
+  .steps { border-right: 0; border-bottom: 1px solid var(--line); grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .split { grid-template-columns: 1fr; }
+}
+.ops-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.ops-head h3 { font-size: 21px; }
+.ops { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.op { background: var(--surface); padding: 18px; display: grid; gap: 6px; align-content: start; }
+.op h4 { margin: 0; font-size: 15.5px; font-weight: 600; }
+.op p { font-size: 14px; color: var(--slate); }
+@media (max-width: 820px) { .ops { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 520px) { .ops { grid-template-columns: 1fr; } }
+.division { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; font-size: 15px; }
+.division div { padding: 14px 16px; border-left: 3px solid var(--navy); }
+.division div + div { border-left-color: var(--claude); }
+@media (max-width: 600px) { .division { grid-template-columns: 1fr; } }
+
+/* ---------- Risks ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 7px 14px; cursor: pointer; font-size: 14px; font-weight: 500; display: inline-flex; gap: 8px; align-items: center; }
+.chip .c { font: 500 11.5px/1 var(--f-mono); color: var(--muted); }
+.chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: var(--bg); }
+.chip[aria-pressed="true"] .c { color: var(--bg); opacity: .75; }
+.risks { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+.risk { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: grid; gap: 12px; align-content: start; transition: opacity .2s; }
+.risk[hidden] { display: none !important; }
+.risk .rtop { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag { font: 500 11px/1 var(--f-mono); padding: 5px 8px; border-radius: 4px; background: var(--sunk); color: var(--slate); letter-spacing: .03em; }
+.tag.kill { background: var(--alert-soft); color: var(--alert); }
+.risk h3 { font-family: var(--f-body); font-size: 17px; font-weight: 600; line-height: 1.35; }
+.risk .metric { font: 500 13px/1.4 var(--f-mono); color: var(--navy); }
+.risk .ctl { font-size: 14.5px; color: var(--slate); border-top: 1px solid var(--line); padding-top: 12px; }
+.risk .ctl b { display: block; font: 500 11px/1.4 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+@media (max-width: 900px) { .risks { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 560px) { .risks { grid-template-columns: 1fr; } }
+.assume { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 32px; margin-top: 10px; }
+.assume h3 { grid-column: 1 / -1; font-size: 21px; margin-bottom: 6px; }
+.assume .a { padding: 14px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 22px 1fr; gap: 10px; }
+.assume .a .box { width: 16px; height: 16px; border: 1.5px solid var(--navy-soft); border-radius: 4px; margin-top: 4px; }
+.assume .a strong { display: block; font-weight: 600; }
+.assume .a p { font-size: 14.5px; color: var(--slate); }
+@media (max-width: 640px) { .assume { grid-template-columns: 1fr; } }
+
+/* ---------- Footer ---------- */
+footer { margin-top: 72px; padding-block: 40px 56px; border-top: 1px solid var(--line); display: grid; gap: 18px; }
+footer blockquote { margin: 0; font-family: var(--f-display); font-size: clamp(20px, 2.4vw, 26px); line-height: 1.35; max-width: 34ch; font-weight: 500; }
+footer .small { font-size: 13px; color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- 1. HEADER & ORIGIN -->
+<header class="top">
+  <span class="eyebrow">Worked example · Externalized research operations</span>
+  <h1>Externalized Research Operations
+    <span class="sub">Allogeneic MKP Secretome for Diabetic Foot Ulcers</span></h1>
+  <p class="byline">A worked example by <b>Joy Atwell, M.S.</b> &nbsp;|&nbsp; Built with Claude Code</p>
+  <p class="purpose">How a program is sequenced, how vendors are identified and qualified, and what must be demonstrated before each stage is funded. The science is the subject matter; the operational layer is the point. No stage runs in-house.</p>
+  <ul class="facts">
+    <li><span class="n">3</span><span class="l">stage gates</span></li>
+    <li><span class="n">9</span><span class="l">external vendors</span></li>
+    <li><span class="n">3–4</span><span class="l">under active management at once</span></li>
+    <li><span class="n">0</span><span class="l">stages run in-house</span></li>
+  </ul>
+
+  <div class="origin" id="origin" data-open="false">
+    <button type="button" id="originBtn" aria-expanded="false" aria-controls="originBody">
+      <span class="ot"><span class="eyebrow">Program origin</span><strong>Origin story</strong></span>
+      <svg class="chev" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="body" id="originBody" hidden>
+      <p>This program started from work I ran first-hand at Cellerant: the megakaryocyte progenitor (MKP) program that became my master's thesis, the core of an NIH-funded program, and patent application US 2014/0205582 A1.</p>
+      <p>Reassessing that thesis and patent data with Claude against current literature surfaced a decisive point: the cells home to bone marrow within 24 hours, so any benefit at a wound has to come from what they secrete.</p>
+      <p>That pivoted the product from cells to the cell-free secretome, formulated for topical application to diabetic foot ulcers, before a single experiment ran.</p>
+      <div class="pivot" aria-label="Product pivot">
+        <span class="pill strike">MKP cell therapy</span>
+        <svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h19M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+        <span class="pill go">Topical cell-free secretome · DFU</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- 2. TIMELINE -->
+<section class="block" id="timeline" aria-labelledby="t2">
+  <div class="sec-head">
+    <span class="sec-num">01</span>
+    <h2 id="t2">Sequential vs. parallelized program timeline</h2>
+    <p class="lede">Contracting and qualification take two to three months per vendor. Run only after the preceding step closes, that time stacks up on the critical path. Toggle to see what overlapping qualification with active execution recovers.</p>
+  </div>
+
+  <div class="panel">
+    <div class="controls">
+      <div class="seg" role="radiogroup" aria-label="Contracting model" id="modeSeg">
+        <span class="thumb" aria-hidden="true"></span>
+        <button type="button" role="radio" aria-checked="false" data-mode="seq" id="modeSeq">Sequential contracting</button>
+        <button type="button" role="radio" aria-checked="true" data-mode="par" id="modePar">Parallelized qualification</button>
+      </div>
+      <div class="kpis" aria-live="polite">
+        <div class="kpi"><span class="v" id="kEnd">M48</span><span class="k">Clinical enablement complete</span></div>
+        <div class="kpi"><span class="v" id="kDrag">3 mo</span><span class="k">Contracting on critical path</span></div>
+        <div class="kpi save"><span class="v" id="kSave">−9 mo</span><span class="k">vs. sequential</span></div>
+      </div>
+    </div>
+    <p class="hint" style="padding-top:12px">Click any vendor or bar for candidates and dependencies. Months from program start.</p>
+    <div class="gscroll">
+      <div class="gantt" id="gantt"></div>
+    </div>
+    <div class="legend" aria-label="Legend">
+      <span><i class="sw seg-qual"></i>Contracting &amp; qualification</span>
+      <span><i class="sw seg-standby"></i>Contracted, on standby</span>
+      <span><i class="sw seg-exec"></i>Active execution</span>
+      <span><i class="sw seg-supply"></i>Material supply</span>
+      <span><i class="sw seg-transfer"></i>GMP tech transfer</span>
+      <span><i class="sw ms-sw"></i>Material delivery date</span>
+    </div>
+    <div class="callout" id="modeNote"></div>
+  </div>
+</section>
+
+<!-- 3. SLIP SIMULATOR -->
+<section class="block" id="slip" aria-labelledby="t3">
+  <div class="sec-head">
+    <span class="sec-num">02</span>
+    <h2 id="t3">Slip cascade simulator</h2>
+    <p class="lede">The genuine dependencies are material and data, not paperwork. Within Stage 1 all three vendors are contracted together, but only the culture vendor starts; the other two wait on standby against a defined material delivery date. Move that date and watch what moves with it.</p>
+  </div>
+  <div class="panel sim">
+    <div class="sim-main">
+      <div class="sim-ctl">
+        <label for="slipRange">Simulate Culture CDMO material delivery delay</label>
+        <div class="sl-row">
+          <input type="range" id="slipRange" min="0" max="12" step="1" value="0" aria-describedby="slipOut">
+          <output id="slipOut" for="slipRange">+0 wk</output>
+        </div>
+        <div class="scale" aria-hidden="true"><span>0</span><span>+4</span><span>+8</span><span>+12 weeks</span></div>
+      </div>
+      <div class="gscroll"><div class="gantt" id="simGantt"></div></div>
+      <div class="legend" style="padding-top:2px">
+        <span><i class="sw ghost" style="position:static;opacity:.8"></i>Baseline plan</span>
+        <span><i class="sw seg-exec" style="box-shadow:0 0 0 2px var(--alert)"></i>Shifted, on critical path</span>
+        <span><i class="sw seg-standby"></i>Standby (paid hold)</span>
+      </div>
+    </div>
+    <div class="sim-side">
+      <span class="eyebrow">Weekly tracker view</span>
+      <div class="impact" id="impact" aria-live="polite"></div>
+      <div class="status ok" id="simStatus"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. WORKFLOW -->
+<section class="block" id="workflow" aria-labelledby="t4">
+  <div class="sec-head">
+    <span class="sec-num">03</span>
+    <h2 id="t4">The 8-step vendor workflow: my judgment vs. Claude</h2>
+    <p class="lede">The same eight steps run for every vendor at every stage, three or four of them in parallel. Step through to see where the judgment stays with me and where Claude compresses the work.</p>
+  </div>
+  <div class="panel wf">
+    <ol class="steps" role="tablist" aria-label="Workflow steps" id="stepList"></ol>
+    <div class="stepview" role="tabpanel" id="stepView" aria-live="polite"></div>
+  </div>
+
+  <div class="ops-head">
+    <h3>Once studies are live: running concurrent vendors</h3>
+    <span class="eyebrow">The activities are systematized; the decisions they feed are not</span>
+  </div>
+  <div class="ops" id="ops"></div>
+  <div class="division">
+    <div><strong>I lead.</strong> What each study must answer, which vendors are approached and awarded, what I will and will not sign, when a deliverable is accepted, and what gets escalated.</div>
+    <div><strong>Claude assists.</strong> It drafts, structures, reconciles and flags. That is what lets one person hold nine vendor relationships without administration crowding out judgment.</div>
+  </div>
+</section>
+
+<!-- 5. RISKS -->
+<section class="block" id="risks" aria-labelledby="t5">
+  <div class="sec-head">
+    <span class="sec-num">04</span>
+    <h2 id="t5">Stage-gate kill criteria &amp; risk controls</h2>
+    <p class="lede">Each risk is pulled forward to the earliest, cheapest stage that can test it, so the program fails early if it is going to fail.</p>
+  </div>
+  <div class="filters" role="group" aria-label="Filter risks by stage" id="filters"></div>
+  <div class="risks" id="riskGrid"></div>
+
+  <div class="assume">
+    <h3>Assumptions to confirm before committing</h3>
+    <div class="a"><span class="box" aria-hidden="true"></span><div><strong>Capacity and lead times</strong><p>A CDMO with the right capability and a six-month queue changes the sequence more than any decision in this plan.</p></div></div>
+    <div class="a"><span class="box" aria-hidden="true"></span><div><strong>Quotes against budget</strong><p>Parallel contracting assumes holding two vendors on standby costs less than the delay it avoids. Real quotes settle that.</p></div></div>
+    <div class="a"><span class="box" aria-hidden="true"></span><div><strong>Organizational appetite for overlap</strong><p>Qualifying the next stage early means spending against a program that could still stop. That decision belongs above me, not in a scope of work.</p></div></div>
+    <div class="a"><span class="box" aria-hidden="true"></span><div><strong>Scientific agreement on the potency assay</strong><p>It becomes the release specification, so it is settled with the science lead before Stage 1 contracting, not negotiated afterwards.</p></div></div>
+  </div>
+</section>
+
+<footer>
+  <blockquote>In drug development an unexamined output is eventually carried by a patient, so verification stays with me.</blockquote>
+  <p class="small">Joy Atwell, M.S. · Worked example prepared as a portfolio piece. Vendor names are candidates to approach, not engagements. Timeline durations use the upper end of each stage estimate (Stage 1: 6–9 mo, Stage 2: 9–12 mo, Stage 3: 24+ mo).</p>
+</footer>
+</div>
+
+<!-- Drawer -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" aria-hidden="true">
+  <div class="dh">
+    <div class="dh-top"><span class="eyebrow" id="dStage"></span>
+      <button class="xbtn" type="button" id="dClose" aria-label="Close vendor details"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    </div>
+    <h3 id="dTitle"></h3>
+    <p class="role" id="dRole"></p>
+  </div>
+  <div class="db" id="dBody"></div>
+</aside>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- Data ---------------- */
+  const STAGES = [
+    { id: 1, name: "Stage 1 · In vitro", dur: "6–9 mo" },
+    { id: 2, name: "Stage 2 · In vivo", dur: "9–12 mo" },
+    { id: 3, name: "Stage 3 · Clinical enablement", dur: "24+ mo" }
+  ];
+
+  const VENDORS = [
+    { id: "culture", name: "Culture CDMO", stage: 1,
+      role: "Expands the progenitor culture and produces secretome lots; later supplies Stage 2 material.",
+      candidates: ["Lonza (makes the X-Vivo 15 medium used in the original work)", "CDMOs named in recent CD34+ expansion methods"],
+      up: "None. First vendor to start; contracted together with the other two Stage 1 vendors.",
+      down: "Protein Array Provider and Functional Assay CRO wait on its material delivery date. Supplies the Wound-Healing CRO in Stage 2.",
+      note: "Scale is demonstrated in Stage 1, not assumed. A second culture vendor is qualified before Stage 2." },
+    { id: "array", name: "Protein Array Provider", stage: 1,
+      role: "Profiles secretome composition lot by lot and checks lot-to-lot consistency.",
+      candidates: ["RayBiotech (ran the original 2010 arrays)"],
+      up: "Culture CDMO material delivery. Held on standby until that date.",
+      down: "Stage 1 gate: consistency data against the >2-fold lot variance threshold.",
+      note: "Contracted at program start so it can begin the day material lands, not three months later." },
+    { id: "assay", name: "Functional Assay CRO", stage: 1,
+      role: "Runs the potency assay and the single-factor neutralization panel.",
+      candidates: ["STEMCELL Technologies Contract Assay Services"],
+      up: "Culture CDMO material delivery. Held on standby until that date.",
+      down: "Stage 1 readout and go/no-go. The potency assay becomes the release specification.",
+      note: "The neutralization panel is a real kill criterion. Potency assay is agreed with the science lead before contracting." },
+    { id: "wound", name: "Wound-Healing CRO", stage: 2,
+      role: "Runs splinted db/db diabetic wound-healing efficacy studies.",
+      candidates: ["Melior Discovery (publishes wound-healing efficacy models as a service)", "CROs named in published splinted db/db methods"],
+      up: "Stage 1 readout (go decision) and Culture CDMO material supply.",
+      down: "Tissue to the blinded Histology Reader; Stage 2 readout gates GMP spend.",
+      note: "A wound-healing specialist, not a generalist. Historical vehicle-control variance requested before award. Selection opens at the Stage 1 midpoint." },
+    { id: "histo", name: "Histology Reader", stage: 2,
+      role: "Scores wound histology blind, including picrosirius red for scar quality.",
+      candidates: ["A separately contracted blinded reader: one named individual for all scoring"],
+      up: "Tissue from the Wound-Healing CRO.",
+      down: "Stage 2 readout: closure speed and scar quality, before any GMP spend.",
+      note: "Contracted separately from the in-vivo CRO so the people running the study are not the people scoring it." },
+    { id: "gmp", name: "GMP CDMO", stage: 3,
+      role: "Manufactures GMP secretome; process and potency assay tech transfer.",
+      candidates: ["Charles River (cell therapy GMP)", "Minaris (manufacturing plus regulatory support)"],
+      up: "Stage 2 data and a qualified potency assay. Tech transfer begins during Stage 2.",
+      down: "GMP-representative material for GLP toxicology and clinical supply.",
+      note: "CMC almost always becomes the critical path, so this workstream starts during Stage 2." },
+    { id: "glp", name: "GLP Tox Lab", stage: 3,
+      role: "IND-enabling GLP toxicology.",
+      candidates: ["Charles River (GLP toxicology)"],
+      up: "GMP-representative material from the GMP CDMO.",
+      down: "IND package.",
+      note: "Qualified while GMP tech transfer is still running so the study slot is held." },
+    { id: "reg", name: "Regulatory Consultant", stage: 3,
+      role: "CMC and regulatory strategy for a cell-free biologic; pre-IND preparation.",
+      candidates: ["Allucent (CMC strategy for cell-free products)", "Minaris (regulatory support alongside manufacturing)"],
+      up: "Stage 2 interim data.",
+      down: "Pre-IND meeting, CMC strategy for the GMP CDMO, clinical design for the Clinical CRO.",
+      note: "Engaged before Stage 2 reads out, not after." },
+    { id: "clin", name: "Clinical CRO", stage: 3,
+      role: "First-in-human study execution.",
+      candidates: ["Deferred: selection opens only after Stage 2 reads out"],
+      up: "Stage 2 readout and regulatory strategy.",
+      down: "First-in-human study.",
+      note: "Deliberately the last vendor approached; no spend until in-vivo efficacy and scar quality are in." }
+  ];
+
+  // Segment slots kept identical across modes so bars animate between them.
+  // [start, end] in months; null = absent.
+  const SLOTS = ["qual", "standby", "transfer", "exec", "supply"];
+  const PLAN = {
+    par: {
+      end: 48, drag: 3,
+      bands: { 1: [3, 12], 2: [12, 24], 3: [24, 48] },
+      v: {
+        culture: { qual: [0, 3], exec: [3, 12], supply: [12, 24], ms: 6 },
+        array:   { qual: [0, 3], standby: [3, 6], exec: [6, 10] },
+        assay:   { qual: [0, 3], standby: [3, 6], exec: [6, 12] },
+        wound:   { qual: [7.5, 10.5], exec: [12, 24] },
+        histo:   { qual: [7.5, 10.5], exec: [16, 24] },
+        gmp:     { qual: [13, 16], transfer: [16, 24], exec: [24, 48] },
+        glp:     { qual: [21, 24], exec: [30, 44] },
+        reg:     { qual: [18, 21], exec: [21, 48] },
+        clin:    { qual: [24, 27], exec: [38, 48] }
+      }
+    },
+    seq: {
+      end: 57, drag: 12,
+      bands: { 1: [3, 15], 2: [18, 30], 3: [33, 57] },
+      v: {
+        culture: { qual: [0, 3], exec: [3, 12], supply: [18, 30], ms: 6 },
+        array:   { qual: [6, 9], exec: [9, 13] },
+        assay:   { qual: [6, 9], exec: [9, 15] },
+        wound:   { qual: [15, 18], exec: [18, 30] },
+        histo:   { qual: [15, 18], exec: [22, 30] },
+        gmp:     { qual: [30, 33], exec: [33, 57] },
+        glp:     { qual: [30, 33], exec: [39, 53] },
+        reg:     { qual: [30, 33], exec: [33, 57] },
+        clin:    { qual: [30, 33], exec: [47, 57] }
+      }
+    }
+  };
+  const NOTES = {
+    seq: "<strong>Sequential: each contract waits for the step before it.</strong> The array and assay vendors are contracted only once culture material exists, the Stage 2 CRO only after Stage 1 closes, and the GMP, tox and regulatory vendors only after Stage 2 closes. Four contracting windows sit directly on the critical path: about 12 months in which no science moves.",
+    par: "<strong>Parallelized: qualification runs while the current stage executes.</strong> All three Stage 1 vendors are contracted together, with two on standby against the material delivery date. Stage 2 CRO selection opens at the Stage 1 midpoint, GMP tech transfer begins during Stage 2, and the regulatory consultant is engaged before Stage 2 reads out. Only the opening contracting window stays on the critical path, recovering about 9 months."
+  };
+  const SEG_LABEL = { qual: "Contracting & qualification", standby: "Contracted, on standby", transfer: "GMP tech transfer", exec: "Active execution", supply: "Material supply" };
+
+  const STEPS = [
+    { t: "Study protocol", me: "Scientific judgment, acceptance criteria, and what the study must rule out.", cl: "A first draft from the development plan, so I edit rather than start blank." },
+    { t: "RFI", me: "Deciding the weighted criteria before any responses arrive.", cl: "Turning the protocol into a structured RFI with an identical question set per vendor, so answers are comparable." },
+    { t: "Outreach & follow-up", me: "Who to approach, and the judgment calls in replies.", cl: "Templated distribution, tracked non-responders, and follow-up at set intervals." },
+    { t: "Comparing responses", me: "The decision, and the questions the responses provoke.", cl: "A scored matrix against the pre-agreed criteria, with gaps and non-answers flagged." },
+    { t: "Capability meetings", me: "Asking the technical questions and reading the room.", cl: "Notes and a written summary afterwards, flagging where answers contradicted the written response." },
+    { t: "SOW review", me: "Negotiating, and deciding what I will not sign.", cl: "Each SOW checked against a standard clause list, with anything missing flagged." },
+    { t: "Data transfer plan", me: "Agreeing formats and schedule with each vendor.", cl: "Drafting the plan, file naming and delivery schedule across all vendors." },
+    { t: "Tracking", me: "Escalation, and deciding what slips.", cl: "One timeline across all active vendors, updated weekly, so a slip at one vendor shows immediately as a slip in the next vendor's start date." }
+  ];
+
+  const OPS = [
+    { t: "Scheduling", d: "Kickoffs, weekly reviews and data-delivery checkpoints booked across time zones in one pass, each agenda built from the last meeting's open items. Biweekly once a study runs to protocol." },
+    { t: "Meeting preparation", d: "A short brief before each call: what the vendor owes, what they last reported, and the questions their last deliverable raises." },
+    { t: "Milestone invoicing", d: "Each invoice checked against the SOW before approval: was the milestone being billed actually delivered and accepted?" },
+    { t: "Data interpretation", d: "A first pass when results land, set against earlier lots and published benchmarks such as growth factor levels in platelet-rich plasma. I am slowest here on purpose; the team decides." },
+    { t: "Literature & regulatory watch", d: "Standing monitoring of publications and guidance in the indication, so a competitor result reaches us in a week, not at the next pre-IND meeting." },
+    { t: "Leadership reporting", d: "A monthly summary for leadership drafted from the tracker rather than rebuilt by hand." }
+  ];
+
+  const RISKS = [
+    { stages: [1], kill: false, t: "Lot-to-lot potency varies more than 2-fold", m: "Threshold: > 2-fold lot variance",
+      c: "Consistency testing in Stage 1, not Stage 3. Donor pooling built into the process, with blending as the fallback." },
+    { stages: [1], kill: true, t: "One factor explains the whole effect", m: "Single-factor neutralization panel",
+      c: "Neutralization panel run in Stage 1 and treated as a real kill criterion. If one factor carries the effect, a recombinant protein wins." },
+    { stages: [2], kill: false, t: "Animal study executed poorly", m: "Vehicle-control variance · blinded histology",
+      c: "A wound-healing specialist, not a generalist. Historical variance in vehicle controls requested before award. Histology scored blind by one named reader." },
+    { stages: [2], kill: true, t: "Closure speed costs scar quality", m: "TGF-β content · picrosirius red scoring",
+      c: "The material contains TGF-beta, so collagen organization is scored by picrosirius red in Stage 2, before any GMP spend." },
+    { stages: [1, 2], kill: false, t: "Culture cannot scale", m: "Scale shown, not assumed",
+      c: "Scale demonstrated in Stage 1. A second culture vendor qualified before Stage 2 begins." },
+    { stages: [2, 3], kill: false, t: "CMC becomes the critical path", m: "Potency assay qualified early",
+      c: "It almost always does. The manufacturing workstream starts during Stage 2 and the potency assay is qualified early." }
+  ];
+
+  /* ---------------- Helpers ---------------- */
+  const $ = (s, r = document) => r.querySelector(s);
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  const fmtM = (m) => "M" + (Math.round(m * 10) / 10).toString();
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+
+  /* ---------------- Origin toggle ---------------- */
+  const oBtn = $("#originBtn"), oBody = $("#originBody"), oBox = $("#origin");
+  function setOrigin(open) {
+    oBtn.setAttribute("aria-expanded", String(open));
+    oBody.hidden = !open; oBox.dataset.open = String(open);
+  }
+  oBtn.addEventListener("click", () => setOrigin(oBody.hidden));
+  setOrigin(true); // open at rest so the story is visible on first load
+
+  /* ---------------- Main Gantt ---------------- */
+  const MAXM = 60;
+  const pct = (m, max) => (m / max * 100) + "%";
+  const gantt = $("#gantt");
+  let mode = store.get("mkp-mode") === "seq" ? "seq" : "par";
+
+  function buildAxis(container, max, step) {
+    const axis = el("div", "axis");
+    axis.appendChild(el("div", "eyebrow", "Vendor"));
+    const ticks = el("div", "ticks");
+    for (let m = 0; m <= max; m += step) {
+      const t = el("span", "tick", "M" + m);
+      t.style.left = pct(m, max);
+      if (m === 0) t.style.transform = "none";
+      if (m === max) t.style.transform = "translateX(-100%)";
+      ticks.appendChild(t);
+    }
+    axis.appendChild(ticks);
+    container.appendChild(axis);
+  }
+
+  function buildGantt() {
+    buildAxis(gantt, MAXM, 6);
+    const body = el("div", "gbody");
+    const overlay = el("div", "overlay");
+    for (let m = 6; m < MAXM; m += 6) { const g = el("div", "gridline"); g.style.left = pct(m, MAXM); overlay.appendChild(g); }
+    STAGES.forEach(s => overlay.appendChild(Object.assign(el("div", "band s" + s.id), { id: "band" + s.id })));
+    const endl = el("div", "endline", "<span id='endLbl'></span>"); endl.id = "endLine"; overlay.appendChild(endl);
+    body.appendChild(overlay);
+
+    STAGES.forEach(s => {
+      const sh = el("div", "gstage");
+      sh.innerHTML = `<div><div class="sl">${s.name.split(" · ")[0]}</div><div class="sd">${s.name.split(" · ")[1]} · ${s.dur}</div></div><div></div>`;
+      body.appendChild(sh);
+      VENDORS.filter(v => v.stage === s.id).forEach(v => {
+        const row = el("div", "grow");
+        const lab = el("button", "vl", v.name);
+        lab.type = "button"; lab.setAttribute("aria-label", v.name + ": open vendor details");
+        lab.addEventListener("click", () => openDrawer(v.id, lab));
+        const track = el("div", "track");
+        track.addEventListener("click", () => openDrawer(v.id, lab));
+        SLOTS.forEach(k => { const sg = el("div", "sg seg-" + k); sg.dataset.slot = k; sg.dataset.v = v.id; track.appendChild(sg); });
+        if (v.id === "culture") { const ms = el("div", "ms"); ms.title = "Material delivery date"; track.appendChild(ms); }
+        row.append(lab, track);
+        body.appendChild(row);
+      });
+    });
+    gantt.appendChild(body);
+  }
+
+  function renderGantt() {
+    const P = PLAN[mode];
+    gantt.querySelectorAll(".sg").forEach(sg => {
+      const r = P.v[sg.dataset.v][sg.dataset.slot];
+      if (r) { sg.style.left = pct(r[0], MAXM); sg.style.width = pct(r[1] - r[0], MAXM); sg.style.opacity = 1; sg.title = `${SEG_LABEL[sg.dataset.slot]}: ${fmtM(r[0])}–${fmtM(r[1])}`; }
+      else { sg.style.width = "0%"; sg.style.opacity = 0; sg.title = ""; }
+    });
+    const ms = gantt.querySelector(".ms"); ms.style.left = pct(P.v.culture.ms, MAXM);
+    STAGES.forEach(s => { const b = $("#band" + s.id); const r = P.bands[s.id]; b.style.left = pct(r[0], MAXM); b.style.width = pct(r[1] - r[0], MAXM); });
+    $("#endLine").style.left = pct(P.end, MAXM);
+    $("#endLbl").textContent = "Complete " + fmtM(P.end);
+    $("#kEnd").textContent = fmtM(P.end);
+    $("#kDrag").textContent = P.drag + " mo";
+    const save = PLAN.seq.end - P.end;
+    $("#kSave").textContent = save ? "−" + save + " mo" : "baseline";
+    $("#kSave").parentElement.querySelector(".k").textContent = save ? "vs. sequential" : "compare to parallelized";
+    $("#modeNote").innerHTML = NOTES[mode];
+    document.querySelectorAll("#modeSeg button").forEach(b => b.setAttribute("aria-checked", String(b.dataset.mode === mode)));
+    moveThumb();
+  }
+  function moveThumb() {
+    const on = document.querySelector('#modeSeg button[aria-checked="true"]'), th = $("#modeSeg .thumb");
+    th.style.left = on.offsetLeft + "px"; th.style.width = on.offsetWidth + "px";
+  }
+  document.querySelectorAll("#modeSeg button").forEach(b => {
+    b.addEventListener("click", () => { mode = b.dataset.mode; store.set("mkp-mode", mode); renderGantt(); if (drawerVendor) fillDrawer(drawerVendor); });
+    b.addEventListener("keydown", e => {
+      if (["ArrowLeft", "ArrowRight"].includes(e.key)) { e.preventDefault(); mode = mode === "seq" ? "par" : "seq"; renderGantt(); $(mode === "seq" ? "#modeSeq" : "#modePar").focus(); }
+    });
+  });
+  window.addEventListener("resize", moveThumb);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveThumb);
+
+  /* ---------------- Drawer ---------------- */
+  const drawer = $("#drawer"), scrim = $("#scrim");
+  let drawerVendor = null, lastFocus = null;
+  function fillDrawer(id) {
+    const v = VENDORS.find(x => x.id === id), P = PLAN[mode].v[id];
+    $("#dStage").textContent = STAGES[v.stage - 1].name;
+    $("#dTitle").textContent = v.name;
+    $("#dRole").textContent = v.role;
+    const timing = SLOTS.filter(k => P[k]).map(k => `<div><span>${SEG_LABEL[k]}</span><span class="mono">${fmtM(P[k][0])}–${fmtM(P[k][1])}</span></div>`).join("");
+    $("#dBody").innerHTML = `
+      <div><h4>Candidates to approach</h4><ul>${v.candidates.map(c => `<li>${c}</li>`).join("")}</ul></div>
+      <div><h4>Dependencies</h4><div class="deps">
+        <div class="dep"><b>Waits on</b><span>${v.up}</span></div>
+        <div class="dep"><b>Feeds</b><span>${v.down}</span></div></div></div>
+      <div><h4>Timing · ${mode === "par" ? "parallelized" : "sequential"} plan</h4><div class="timing">${timing}</div></div>
+      <p class="note">${v.note}</p>`;
+  }
+  function openDrawer(id, from) {
+    drawerVendor = id; lastFocus = from || document.activeElement;
+    fillDrawer(id);
+    drawer.classList.add("on"); scrim.classList.add("on"); drawer.setAttribute("aria-hidden", "false");
+    setTimeout(() => $("#dClose").focus(), 50);
+  }
+  function closeDrawer() {
+    drawer.classList.remove("on"); scrim.classList.remove("on"); drawer.setAttribute("aria-hidden", "true");
+    drawerVendor = null; if (lastFocus) lastFocus.focus();
+  }
+  $("#dClose").addEventListener("click", closeDrawer);
+  scrim.addEventListener("click", closeDrawer);
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && drawerVendor) closeDrawer(); });
+
+  /* ---------------- Slip simulator ---------------- */
+  const SIMMAX = 18, WK = 52 / 12; // weeks per month
+  const simG = $("#simGantt");
+  const SIMROWS = [
+    { id: "culture", name: "Culture CDMO" },
+    { id: "array", name: "Protein Array (standby)" },
+    { id: "assay", name: "Functional Assay CRO" },
+    { id: "wound", name: "Wound-Healing CRO" }
+  ];
+  function simPlan(d) {
+    return {
+      culture: { qual: [0, 3], exec: [3, 12 + d], ms: 6 + d },
+      array:   { qual: [0, 3], standby: [3, 6 + d], exec: [6 + d, 10 + d] },
+      assay:   { qual: [0, 3], standby: [3, 6 + d], exec: [6 + d, 12 + d] },
+      wound:   { qual: [7.5, 10.5], standby: [10.5, 12 + d], exec: [12 + d, 18] }
+    };
+  }
+  const BASE = simPlan(0);
+  function buildSim() {
+    buildAxis(simG, SIMMAX, 3);
+    const body = el("div", "gbody");
+    const overlay = el("div", "overlay");
+    for (let m = 3; m < SIMMAX; m += 3) { const g = el("div", "gridline"); g.style.left = pct(m, SIMMAX); overlay.appendChild(g); }
+    const kl = el("div", "endline", "<span id='simKLbl'></span>"); kl.id = "simK"; overlay.appendChild(kl);
+    body.appendChild(overlay);
+    body.appendChild(el("div", "gstage", `<div><div class="sl">Stage 1 → 2 handoff</div><div class="sd">Parallelized plan</div></div><div></div>`));
+    SIMROWS.forEach(r => {
+      const row = el("div", "grow");
+      const lab = el("button", "vl", r.name); lab.type = "button";
+      lab.addEventListener("click", () => openDrawer(r.id, lab));
+      const tr = el("div", "track");
+      tr.addEventListener("click", () => openDrawer(r.id, lab));
+      ["qual", "standby", "exec"].forEach(k => { const sg = el("div", "sg seg-" + k); sg.dataset.slot = k; sg.dataset.v = r.id; tr.appendChild(sg); });
+      { const b = BASE[r.id].exec; const gh = el("div", "ghost"); gh.style.left = pct(b[0], SIMMAX); gh.style.width = pct(b[1] - b[0], SIMMAX); tr.appendChild(gh); }
+      if (r.id === "culture") tr.appendChild(Object.assign(el("div", "ms"), { id: "simMs", title: "Material delivery date" }));
+      row.append(lab, tr); body.appendChild(row);
+    });
+    simG.appendChild(body);
+  }
+  function renderSim() {
+    const w = +$("#slipRange").value, d = w / WK, S = simPlan(d);
+    $("#slipOut").textContent = "+" + w + " wk";
+    simG.querySelectorAll(".sg").forEach(sg => {
+      const r = S[sg.dataset.v][sg.dataset.slot];
+      const crit = w > 0 && sg.dataset.slot === "exec";
+      if (r && r[1] > r[0]) { sg.style.left = pct(r[0], SIMMAX); sg.style.width = pct(Math.min(r[1], SIMMAX) - r[0], SIMMAX); sg.style.opacity = 1; }
+      else { sg.style.width = "0%"; sg.style.opacity = 0; }
+      sg.classList.toggle("crit", crit);
+    });
+    $("#simMs").style.left = pct(S.culture.ms, SIMMAX);
+    $("#simK").style.left = pct(12 + d, SIMMAX);
+    $("#simKLbl").textContent = "Stage 2 kickoff " + fmtM(12 + d);
+
+    const standbyMo = (3 + d) * 2; // two Stage 1 vendors on paid hold
+    const rows = [
+      { k: "Material delivery", v: fmtM(6 + d), base: "M6", hot: w > 0 },
+      { k: "Protein Array start", v: fmtM(6 + d), base: "M6", hot: w > 0 },
+      { k: "Functional Assay readout", v: fmtM(12 + d), base: "M12", hot: w > 0 },
+      { k: "Stage 2 kickoff", v: fmtM(12 + d), base: "M12", hot: w > 0 },
+      { k: "Clinical enablement complete", v: fmtM(48 + d), base: "M48", hot: w > 0 },
+      { k: "Standby vendor-months (paid hold)", v: (Math.round(standbyMo * 10) / 10) + "", base: "6.0", hot: w > 0 }
+    ];
+    $("#impact").innerHTML = rows.map(r => `<div class="irow${r.hot ? " hot" : ""}"><span class="ik">${r.k}</span><span class="iv">${r.v}</span><span class="id">baseline ${r.base}${r.hot ? " · +" + w + " wk" : ""}</span></div>`).join("");
+
+    const st = $("#simStatus");
+    if (w === 0) { st.className = "status ok"; st.innerHTML = "<strong>On plan.</strong> Array and assay vendors start the day material lands; the Wound-Healing CRO is already qualified and waiting for the Stage 1 go decision."; }
+    else if (w <= 4) { st.className = "status warn"; st.innerHTML = `<strong>Slip flagged.</strong> Every dependent start date moves +${w} wk, and the critical path moves with it. Re-confirm standby slots and the Stage 2 animal-study booking this week.`; }
+    else { st.className = "status bad"; st.innerHTML = `<strong>Escalate.</strong> A +${w} wk slip moves Stage 2 kickoff to ${fmtM(12 + d)} and extends paid standby. Decision for me: hold the standby vendors, renegotiate their slots, or bring in the second culture vendor qualified for exactly this case.`; }
+  }
+  $("#slipRange").addEventListener("input", renderSim);
+
+  /* ---------------- Workflow ---------------- */
+  const list = $("#stepList"), view = $("#stepView");
+  let step = 0;
+  STEPS.forEach((s, i) => {
+    const li = el("li");
+    const b = el("button", null, `<span class="sn">${i + 1}</span><span>${s.t}</span>`);
+    b.type = "button"; b.setAttribute("role", "tab"); b.id = "stab" + i; b.setAttribute("aria-controls", "stepView");
+    b.addEventListener("click", () => { step = i; renderStep(); });
+    b.addEventListener("keydown", e => {
+      if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); step = (step + 1) % STEPS.length; renderStep(true); }
+      if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); step = (step + STEPS.length - 1) % STEPS.length; renderStep(true); }
+    });
+    li.appendChild(b); list.appendChild(li);
+  });
+  function renderStep(focus) {
+    list.querySelectorAll("button").forEach((b, i) => { b.setAttribute("aria-selected", String(i === step)); b.tabIndex = i === step ? 0 : -1; });
+    if (focus) $("#stab" + step).focus();
+    const s = STEPS[step];
+    view.setAttribute("aria-labelledby", "stab" + step);
+    view.innerHTML = `
+      <span class="eyebrow">Step ${step + 1} of ${STEPS.length}</span>
+      <h3>${s.t}</h3>
+      <div class="split">
+        <div class="side me"><span class="who">Stays with me</span><p>${s.me}</p></div>
+        <div class="side cl"><span class="who">Compressed with Claude</span><p>${s.cl}</p></div>
+      </div>
+      <div class="stepnav">
+        <button class="btn" type="button" id="sPrev" ${step === 0 ? "disabled" : ""}>← Previous</button>
+        <span class="progress" aria-hidden="true"><i style="width:${(step + 1) / STEPS.length * 100}%"></i></span>
+        <button class="btn" type="button" id="sNext" ${step === STEPS.length - 1 ? "disabled" : ""}>Next →</button>
+      </div>`;
+    $("#sPrev").onclick = () => { if (step > 0) { step--; renderStep(); } };
+    $("#sNext").onclick = () => { if (step < STEPS.length - 1) { step++; renderStep(); } };
+  }
+  $("#ops").innerHTML = OPS.map(o => `<div class="op"><h4>${o.t}</h4><p>${o.d}</p></div>`).join("");
+
+  /* ---------------- Risks ---------------- */
+  const grid = $("#riskGrid"), filt = $("#filters");
+  grid.innerHTML = RISKS.map(r => `
+    <article class="risk" data-stages="${r.stages.join(",")}">
+      <div class="rtop"><div class="tags">${r.stages.map(s => `<span class="tag">Stage ${s}</span>`).join("")}</div>
+        ${r.kill ? `<span class="tag kill">Kill criterion</span>` : ""}</div>
+      <h3>${r.t}</h3>
+      <div class="metric">${r.m}</div>
+      <p class="ctl"><b>Control</b>${r.c}</p>
+    </article>`).join("");
+  const FILTERS = [["all", "All"], ["1", "Stage 1"], ["2", "Stage 2"], ["3", "Stage 3"]];
+  let fsel = "all";
+  FILTERS.forEach(([k, l]) => {
+    const n = k === "all" ? RISKS.length : RISKS.filter(r => r.stages.includes(+k)).length;
+    const b = el("button", "chip", `${l}<span class="c">${n}</span>`);
+    b.type = "button"; b.dataset.f = k;
+    b.addEventListener("click", () => { fsel = k; renderRisks(); });
+    filt.appendChild(b);
+  });
+  function renderRisks() {
+    filt.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.f === fsel)));
+    grid.querySelectorAll(".risk").forEach(a => { a.hidden = !(fsel === "all" || a.dataset.stages.split(",").includes(fsel)); });
+  }
+
+  /* ---------------- Init ---------------- */
+  buildGantt(); renderGantt();
+  buildSim(); renderSim();
+  renderStep(); renderRisks();
+})();
+</script>
+</body>
+</html>
